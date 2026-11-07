@@ -1,0 +1,32 @@
+{# Переопределяет стандартную страницу Browsable API, меняя только оформление #}
+{% extends "rest_framework/base.html" %}
+
+{% block title %}Cars API{% endblock %}
+
+{% block branding %}
+  <a class="navbar-brand" rel="nofollow" href="/api/cars/">
+    <span class="brand-dot"></span>Cars API
+  </a>
+{% endblock %}
+
+{% block style %}
+  {{ block.super }}
+  <style>
+    body { background: #f3f5f8; }
+    .navbar-inverse { background: #14213d; border-color: #14213d; border-bottom: 4px solid #fca311; }
+    .navbar-inverse .navbar-brand, .navbar-inverse .navbar-nav > li > a { color: #ffffff; }
+    .brand-dot { display: inline-block; width: 14px; height: 14px; margin-right: 10px;
+                 border-radius: 50%; background: #fca311; vertical-align: -1px; }
+    .page-header h1 { color: #14213d; font-weight: 600; }
+    .breadcrumb { background: #e5e9f0; border-radius: 8px; }
+    .breadcrumb a, .breadcrumb > .active { color: #14213d; }
+    .prettyprint { background: #ffffff; border: 1px solid #d5dbe5; border-radius: 8px; }
+    .well { background: #ffffff; border: 1px solid #d5dbe5; border-radius: 8px; box-shadow: none; }
+    .btn-primary { background: #fca311; border-color: #e8930c; color: #14213d; font-weight: 600; }
+    .btn-primary:hover, .btn-primary:focus { background: #e8930c; border-color: #d4850a; color: #14213d; }
+    .form-control { border-radius: 6px; }
+    .form-control:focus { border-color: #fca311; box-shadow: 0 0 0 3px rgba(252, 163, 17, .25); }
+    .nav-tabs > li.active > a, .nav-tabs > li > a:hover { color: #14213d; }
+    a { color: #1d4e89; }
+  </style>
+{% endblock %}
