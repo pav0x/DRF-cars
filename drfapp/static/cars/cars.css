@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+[v-cloak] { display: none; }
+body { margin: 0; background: #f4f5f7; color: #182235; font: 16px/1.55 system-ui, sans-serif; }
+header { background: #152238; border-bottom: 3px solid #edae49; }
+nav, main { width: min(100% - 2rem, 960px); margin-inline: auto; }
+nav { min-height: 68px; display: flex; align-items: center; gap: 1.5rem; }
+nav a { color: #dce4ee; text-decoration: none; }
+nav a[aria-current] { color: #ffd38b; text-decoration: underline; text-underline-offset: 6px; }
+.logo { color: white; font-size: 1.6rem; font-weight: 800; margin-right: auto; }
+.logo span { color: #edae49; }
+main { padding-block: clamp(2rem, 7vw, 4.5rem); }
+h1 { margin: 0 0 1.2rem; letter-spacing: -.035em; font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.12; }
+.heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+.heading h1 { margin: 0; }
+.button, button { background: #f6b64e; color: #1a2638; border: 0; border-radius: 8px; padding: .75rem 1rem; font: inherit; font-weight: 700; display: inline-block; text-decoration: none; cursor: pointer; }
+.button:hover, button:hover { background: #ffca76; }
+button:disabled { opacity: .65; cursor: wait; }
+:focus-visible { outline: 3px solid #2c68bc; outline-offset: 3px; }
+.panel { background: white; border: 1px solid #dbe1e9; border-radius: 14px; overflow: hidden; }
+.panel > p { margin: 1.3rem; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 1rem; }
+th { background: #e9eef5; white-space: nowrap; }
+td { border-top: 1px solid #e3e7ee; }
+.back { display: inline-block; margin-bottom: 1rem; color: #354d71; }
+.form-panel { max-width: 560px; padding: clamp(1rem, 4vw, 2rem); }
+.form-panel > p { margin: 0 0 1rem; }
+label { display: block; font-weight: 650; margin-bottom: .25rem; }
+input { display: block; width: 100%; padding: .65rem .75rem; font: inherit; border: 1px solid #aebacd; border-radius: 7px; margin-bottom: 1rem; }
+.author { color: #465670; }
+.error { color: #a12228; }

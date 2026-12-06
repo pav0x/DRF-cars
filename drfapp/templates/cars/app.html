@@ -1,0 +1,61 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page == 'add' %}Добавление автомобиля{% else %}Каталог автомобилей{% endif %} · Cars</title>
+  <link rel="stylesheet" href="{% static 'cars/cars.css' %}">
+  <script defer src="{% static 'cars/vue.global.prod.js' %}"></script>
+  <script defer src="{% static 'cars/cars.js' %}"></script>
+</head>
+<body>
+<header><nav aria-label="Основная навигация">
+  <a class="logo" href="/">Cars<span>.</span></a>
+  <a href="/" {% if page == 'catalog' %}aria-current="page"{% endif %}>Каталог</a>
+  <a href="/cars/add/" {% if page == 'add' %}aria-current="page"{% endif %}>Добавить</a>
+</nav></header>
+<main id="app" data-page="{{ page }}">
+{% if page == 'catalog' %}
+  <div class="heading"><h1>Каталог автомобилей</h1><a class="button" href="/cars/add/">＋ Добавить автомобиль</a></div>
+  <section class="panel" v-cloak aria-label="Список автомобилей">
+    <p v-if="loading" role="status">Загрузка каталога…</p>
+    <p v-else-if="error" role="alert" class="error" v-text="error"></p>
+    <p v-else-if="!cars.length">В каталоге пока нет автомобилей.</p>
+    <div v-else class="table-scroll"><table>
+      <thead><tr><th scope="col">Модель</th><th scope="col">Мощность</th><th scope="col">Автор</th></tr></thead>
+      <tbody><tr v-for="car in cars" >
+        <td><strong v-text="car.model_name"></strong></td>
+        <td><span v-text="car.horsepower"></span> л. с.</td><td v-text="car.author"></td>
+      </tr></tbody>
+    </table></div>
+  </section>
+{% else %}
+  <a class="back" href="/">← В каталог</a>
+  <h1>Добавление автомобиля</h1>
+  <section class="panel form-panel" aria-label="Данные автомобиля">
+  {% if user.is_authenticated %}
+    <form @submit.prevent="save" data-author="{{ user.username }}" v-cloak>
+      {% csrf_token %}
+      <label for="brand">Марка</label>
+      <input id="brand" v-model.trim="form.brand" required maxlength="100" placeholder="Toyota">
+      <label for="model">Модель</label>
+      <input id="model" v-model.trim="form.model_name" required maxlength="100" placeholder="Sprinter">
+      <label for="power">Мощность, л. с.</label>
+      <input id="power" v-model.number="form.horsepower" type="number" required min="1" max="2147483647" step="1" placeholder="115">
+      <p class="author">Автор записи — {{ user.username }}</p>
+      <p v-if="error" class="error" role="alert" v-text="error"></p>
+      <button type="submit" :disabled="saving" v-text="saving ? 'Сохранение…' : 'Сохранить автомобиль'"></button>
+    </form>
+  {% else %}
+    <p>Войдите в учётную запись, чтобы добавить автомобиль.</p>
+    <a class="button" href="{% url 'admin:login' %}?next={% url 'cars-add' %}">Войти</a>
+  {% endif %}
+  </section>
+{% endif %}
+<noscript><p>Для работы с каталогом включите JavaScript.</p></noscript>
+</main>
+</body>
+</html>
+
+
